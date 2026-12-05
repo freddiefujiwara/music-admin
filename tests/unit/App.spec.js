@@ -400,7 +400,7 @@ describe('App', () => {
   it('logs out back to the gate', async () => {
     await mountApp()
     await signIn()
-    const logout = wrapper.findAll('button').find((b) => b.text() === 'ログアウト')
+    const logout = wrapper.findAll('button').find((b) => b.attributes('title') === 'サインアウト')
     await logout.trigger('click')
     await flushPromises()
     expect(wrapper.text()).toContain('Googleログインが必要です')
@@ -409,7 +409,7 @@ describe('App', () => {
 
   it('toggles the theme', async () => {
     await mountApp()
-    const toggle = wrapper.findAll('button').find((b) => b.text() === 'ライト' || b.text() === 'ダーク')
+    const toggle = wrapper.findAll('button').find((b) => b.attributes('title') === 'テーマ切り替え')
     await toggle.trigger('click')
     expect(document.documentElement.getAttribute('data-theme')).toBe('light')
     expect(localStorage.getItem('music-admin-theme')).toBe('light')
@@ -881,7 +881,7 @@ describe('App', () => {
     await mountApp()
     await signIn()
     delete window.google
-    await wrapper.findAll('button').find((b) => b.text() === 'ログアウト').trigger('click')
+    await wrapper.findAll('button').find((b) => b.attributes('title') === 'サインアウト').trigger('click')
     await flushPromises()
     expect(wrapper.text()).toContain('Googleログインが必要です')
   })

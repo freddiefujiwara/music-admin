@@ -17,14 +17,14 @@ describe('theme', () => {
     expect(nextTheme('dark')).toBe('light')
   })
 
-  it('applies the theme to the root element and button label', () => {
+  it('applies the theme to the root element and button icon', () => {
     const root = document.createElement('html')
     const button = document.createElement('button')
     applyTheme(root, button, 'light')
     expect(root.getAttribute('data-theme')).toBe('light')
-    expect(button.textContent).toBe('ダーク')
+    expect(button.textContent).toBe('◐')
     applyTheme(root, button, 'dark')
     expect(root.hasAttribute('data-theme')).toBe(false)
-    expect(button.textContent).toBe('ライト')
+    expect(button.textContent).toBe('◐')
   })
 })
