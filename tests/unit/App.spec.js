@@ -741,6 +741,32 @@ describe('App', () => {
     expect(wrapper.text()).toContain('URLを長押ししてコピー')
   })
 
+  it('does not copy before issuing a link or show stale copy feedback after revocation', async () => {
+    let finishCopy
+    const writeText = vi.fn(() => new Promise((resolve) => { finishCopy = resolve }))
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true, writable: true })
+    await mountApp()
+    const w = wrapper
+    await signIn()
+    await tabButton('共有').trigger('click')
+    const button = (text) => w.findAll('button').find((b) => b.text() === text)
+    expect(button('URLをコピー')).toBeUndefined()
+    await w.vm.$.setupState.copyShareUrl()
+    expect(writeText).not.toHaveBeenCalled()
+    await button('1か月間有効なURLを発行').trigger('click')
+    await flushPromises()
+    await button('URLをコピー').trigger('click')
+    expect(writeText).toHaveBeenCalledTimes(1)
+    await button('今すぐ無効化する').trigger('click')
+    await flushPromises()
+    expect(w.find('.share-url-input').exists()).toBe(false)
+    finishCopy()
+    await flushPromises()
+    expect(w.text()).not.toContain('コピーしました')
+    expect(w.text()).not.toContain('コピーできませんでした')
+    expect(calls.filter((c) => c.action === 'issue_share')).toHaveLength(1)
+  })
+
   it('reissues a share link from the share tab', async () => {
     await mountApp()
     await signIn()
