@@ -288,12 +288,23 @@ const revoke = async () => {
   }
 }
 
+const shareCopyInput = ref(null)
+const copiedShareUrl = ref('')
 const copyShareUrl = async () => {
+  const url = shareUrl.value
+  if (!url) return
+  let copied = false
   try {
-    await navigator.clipboard.writeText(shareUrl.value)
+    await navigator.clipboard.writeText(url)
+    copied = true
   } catch {
-    shareError.value = 'コピーに失敗しました'
+    shareCopyInput.value?.focus()
+    shareCopyInput.value?.select()
+    try { copied = !!shareCopyInput.value && document.execCommand('copy') === true } catch { /* manual copy */ }
   }
+  if (shareUrl.value !== url) return
+  copiedShareUrl.value = copied ? url : ''
+  shareError.value = copied ? '' : 'コピーできませんでした。URLを長押ししてコピーしてください。'
 }
 
 const openShare = () => {
@@ -631,8 +642,8 @@ const onLogout = () => {
             <span class="meta">（{{ shareExpires }} まで有効）</span>
           </p>
           <p>
-            <input class="share-url-input" type="text" readonly aria-label="一時アクセスURL" :value="shareUrl" />
-            <button class="theme-toggle" type="button" @click="copyShareUrl">URLをコピー</button>
+            <input ref="shareCopyInput" class="share-url-input" type="text" readonly aria-label="一時アクセスURL" :value="shareUrl" />
+            <button class="theme-toggle" type="button" @click="copyShareUrl">{{ copiedShareUrl === shareUrl ? 'コピーしました' : 'URLをコピー' }}</button>
           </p>
           <p>
             <button class="theme-toggle" type="button" @click="issue">新しいURLを発行し直す</button>
