@@ -738,7 +738,7 @@ describe('App', () => {
     })
     await wrapper.findAll('button').find((b) => b.text() === 'URLをコピー').trigger('click')
     await flushPromises()
-    expect(wrapper.text()).toContain('コピーに失敗しました')
+    expect(wrapper.text()).toContain('URLを長押ししてコピー')
   })
 
   it('reissues a share link from the share tab', async () => {
