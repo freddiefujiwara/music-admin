@@ -23,6 +23,7 @@ import {
 } from './share.js'
 import { registerWebMcpTools } from './webmcp.js'
 import { buildMusicAdminTools } from './webmcpTools.js'
+import { buildMusicAdminWriteTools } from './webmcpWriteTools.js'
 
 const admin = useMusicAdmin()
 const {
@@ -346,11 +347,26 @@ const initGoogleSignIn = (attempt = 0) => {
 }
 
 // WebMCP: let an AI agent in the browser read the song list and the
-// article settings the page already loaded. Read-only; does nothing in
-// browsers without WebMCP. The tools are unregistered on unmount.
-const webMcp = registerWebMcpTools(
-  buildMusicAdminTools({ phase, loading, tracks, meta, archive }),
-)
+// article settings the page already loaded, and make the same writes
+// as the screen while signed in (some publish to the public site).
+// Does nothing in browsers without WebMCP. The tools are unregistered
+// on unmount.
+const webMcp = registerWebMcpTools([
+  ...buildMusicAdminTools({ phase, loading, tracks, meta, archive }),
+  ...buildMusicAdminWriteTools({
+    currentSession: admin.currentSession,
+    writeApi: admin.writeApi,
+    isCurrent: admin.isCurrent,
+    tracks,
+    loading,
+    meta,
+    loadTracks: admin.loadTracks,
+    refreshArchiveBadges: admin.refreshArchiveBadges,
+    onShareRevoked: () => {
+      issuedShare.value = null
+    },
+  }),
+])
 
 onUnmounted(() => {
   webMcp?.abort()
