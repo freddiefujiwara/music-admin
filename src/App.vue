@@ -21,6 +21,8 @@ import {
   formatShareRemaining,
   shareSecondsLeft,
 } from './share.js'
+import { registerWebMcpTools } from './webmcp.js'
+import { buildMusicAdminTools } from './webmcpTools.js'
 
 const admin = useMusicAdmin()
 const {
@@ -343,7 +345,15 @@ const initGoogleSignIn = (attempt = 0) => {
   })
 }
 
+// WebMCP: let an AI agent in the browser read the song list and the
+// article settings the page already loaded. Read-only; does nothing in
+// browsers without WebMCP. The tools are unregistered on unmount.
+const webMcp = registerWebMcpTools(
+  buildMusicAdminTools({ phase, loading, tracks, meta, archive }),
+)
+
 onUnmounted(() => {
+  webMcp?.abort()
   if (googleScriptTimer !== null) {
     clearTimeout(googleScriptTimer)
     googleScriptTimer = null
