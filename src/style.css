@@ -203,44 +203,11 @@ textarea {
   margin: 10px 0;
 }
 
-.block-label {
-  display: block;
-  margin: 10px 0 4px;
-}
-
-#speech-text {
-  width: 100%;
-}
-
 .share-url-input {
   width: min(560px, 100%);
   margin-right: 8px;
 }
 
-
-.builder-tabs {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-
-.builder-tab {
-  font: inherit;
-  color: var(--text);
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 6px 16px;
-  cursor: pointer;
-}
-
-.builder-tab.active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #ffffff;
-  font-weight: 600;
-}
 
 .main-tabs {
   display: flex;
@@ -265,15 +232,6 @@ textarea {
   border-color: var(--primary);
   color: #ffffff;
   font-weight: 600;
-}
-
-.builder-block {
-  padding: 8px 0 4px;
-}
-
-#commands-panel h3 {
-  margin: 8px 0 4px;
-  font-size: 1rem;
 }
 
 .composer-row {
@@ -309,19 +267,6 @@ textarea {
   gap: 12px;
   border-top: 1px solid var(--border);
   padding: 10px 0;
-}
-
-/* A flagged （整理対象） row stands out at a glance: an amber wash
-   over the whole row plus a thick bar on the left edge. */
-.alarm-row.flagged {
-  background: color-mix(in srgb, var(--flag) 14%, transparent);
-  box-shadow: inset 4px 0 0 var(--flag);
-  padding-left: 10px;
-}
-
-.alarm-time {
-  font-weight: 700;
-  white-space: nowrap;
 }
 
 .alarm-commands {
@@ -379,11 +324,6 @@ textarea {
   vertical-align: 1px;
 }
 
-.icon-btn.flag-btn.active {
-  color: var(--flag);
-  border-color: var(--flag);
-}
-
 .sheet-badge {
   display: inline-block;
   margin-left: 6px;
@@ -393,34 +333,6 @@ textarea {
   color: var(--muted);
   font-size: 11px;
   vertical-align: 1px;
-}
-
-.exec-block {
-  margin-top: 6px;
-}
-
-.exec-pre {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 8px 12px;
-  margin: 0;
-  font-size: 0.8rem;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.cmd-chip {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 6px 12px;
-  margin: 6px 0;
-  overflow-wrap: anywhere;
 }
 
 #status {
@@ -459,16 +371,6 @@ textarea {
   }
 }
 
-.item-thumb {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  flex: none;
-  background: var(--surface-elevated);
-}
-
 .item-main {
   display: flex;
   gap: 12px;
@@ -479,15 +381,6 @@ textarea {
 .item-title {
   font-weight: 700;
   overflow-wrap: anywhere;
-}
-
-.item-link {
-  color: var(--link);
-  text-decoration: none;
-}
-
-.item-link:hover {
-  text-decoration: underline;
 }
 
 .form-label {
@@ -503,16 +396,3 @@ select {
   width: 100%;
 }
 
-/* The four sheet tabs always sit on one row, in equal columns. */
-.sheet-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  flex-wrap: nowrap;
-}
-
-.sheet-tabs .builder-tab {
-  white-space: nowrap;
-  text-align: center;
-  padding-left: 6px;
-  padding-right: 6px;
-}
