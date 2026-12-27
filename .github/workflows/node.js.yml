@@ -45,8 +45,9 @@ jobs:
       - name: Generate OGP image
         run: |
           # URL-encoded title: 川口の歌
-          JSON_RESPONSE=$(curl -L -s "https://script.google.com/macros/s/AKfycbzbMAKxkzHlwN8SY7ygJA34xYESMNNdkGNt8vv1XMcZSksgHsUwOxCCdP-wgg6fv7M/exec?t=%E5%B7%9D%E5%8F%A3%E3%81%AE%E6%AD%8C")
-          echo $JSON_RESPONSE | jq -r '.png' | base64 -d > ./dist/ogp.png
+          JSON_RESPONSE=$(curl -L -s "https://script.google.com/macros/s/AKfycbzbMAKxkzHlwN8SY7ygJA34xYESMNNdkGNt8vv1XMcZSksgHsUwOxCCdP-wgg6fv7M/exec?t=%E5%B7%9D%E5%8F%A3%E3%81%AE%E6%AD%8C&format=url")
+          url=$(echo "$JSON_RESPONSE" | jq -er '.url')
+          curl -fsSL "$url" -o ./dist/ogp.png
           ls -lh ./dist/ogp.png
 
       - name: Build staging variant into dist/staging
